@@ -23,6 +23,7 @@ public class SistemaDePedidosApplication {
 
     private void carregarProdutos() {
         try (BufferedReader leitor = new BufferedReader(new FileReader("produtos.csv"))) {
+            int contador = 0;
             String linha = leitor.readLine();
             while ((linha = leitor.readLine()) != null) {
                 String[] dados = linha.split(",");
@@ -31,6 +32,7 @@ public class SistemaDePedidosApplication {
                 String preco = dados[2];
                 String descricao = dados[3];
                 produtos.add(new Produto(id, nome, preco, descricao));
+                contador++;
             }
         } catch (IOException e) {
             System.out.println("Arquivo não encontrado ou erro ao ler.");
